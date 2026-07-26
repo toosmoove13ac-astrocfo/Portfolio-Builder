@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio Builder — MVP</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Portfolio Builder</h1>
+    <p>Choose a preset, add holdings, and see allocations vs targets. Data is saved in localStorage.</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label for="presetSelect">Preset portfolio:</label>
+      <select id="presetSelect"></select>
+      <button id="loadPreset">Load preset</button>
+      <button id="resetBtn">Reset holdings</button>
+    </section>
+
+    <section class="allocations">
+      <h2>Target Allocation</h2>
+      <table id="targetTable">
+        <thead><tr><th>Category</th><th>Target %</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="add-holding">
+      <h2>Add holding</h2>
+      <form id="holdingForm">
+        <input id="name" placeholder="Name or Ticker" required />
+        <select id="category"></select>
+        <input id="amount" placeholder="Amount (USD)" type="number" step="0.01" required />
+        <input id="expReturn" placeholder="Expected return % (optional)" type="number" step="0.01" />
+        <input id="stddev" placeholder="Stddev % (optional)" type="number" step="0.01" />
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="holdings">
+      <h2>Holdings</h2>
+      <table id="holdingsTable">
+        <thead><tr><th>Name</th><th>Category</th><th>Amount</th><th>Exp Return %</th><th>Stddev %</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="actions">
+        <button id="exportCsv">Export CSV</button>
+        <input type="file" id="importFile" accept="text/csv" />
+      </div>
+    </section>
+
+    <section class="analysis">
+      <h2>Allocation Chart</h2>
+      <canvas id="allocChart" width="400" height="200"></canvas>
+
+      <h3>Rebalance suggestions</h3>
+      <div id="rebalance"></div>
+
+      <h3>Portfolio summary</h3>
+      <div id="summary"></div>
+    </section>
+
+    <section class="matrix">
+      <h2>Presets (Allocation Matrix)</h2>
+      <pre id="matrix"></pre>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
